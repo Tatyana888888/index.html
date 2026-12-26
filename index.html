@@ -57,19 +57,27 @@
   </div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
-      const name = tg.initDataUnsafe?.user?.first_name;
-      if (name) {
-        document.getElementById("greeting").textContent = Привіт, ${name}! Готовий до кави?;
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      if (user && user.first_name) {
+        document.getElementById("greeting").textContent = "Привіт, " + user.first_name + "! Готовий до кави?";
       }
     }
 
-    document.getElementById("matchBtn").addEventListener("click", () => {
-      document.getElementById("status").textContent = "Запит на пошук пари надіслано!";
-    });
+    const matchBtn = document.getElementById("matchBtn");
+    const statusEl = document.getElementById("status");
+
+    if (matchBtn && statusEl) {
+      matchBtn.addEventListener("click", () => {
+        statusEl.textContent = "Запит на пошук пари надіслано!";
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.notificationOccurred("success");
+        }
+      });
+    }
   </script>
 </body>
 </html>
