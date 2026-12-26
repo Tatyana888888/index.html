@@ -1,25 +1,75 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>@appss Pro - Telegram App Growth Platform</title>
-    <meta name="description" content="Telegram Mini Apps growth platform" />
-    <meta name="author" content="@appss Pro" />
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Match</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f6efe9;
+      color: #2b1d14;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(43, 29, 20, 0.08);
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0 0 20px; color: #6b5649; line-height: 1.5; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #6f4e37;
+      color: #fff;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #2e7d32;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Coffee Match</h1>
+    <p id="greeting">Привіт! Знайди компанію на каву поруч.</p>
+    <button id="matchBtn" type="button">Шукати кавову пару</button>
+    <div class="status" id="status"></div>
+  </div>
 
-    <meta property="og:title" content="@appss Pro - Telegram App Growth Platform" />
-    <meta property="og:description" content="Telegram Mini Apps growth platform" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://appss.pro/og_image.png" />
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const name = tg.initDataUnsafe?.user?.first_name;
+      if (name) {
+        document.getElementById("greeting").textContent = Привіт, ${name}! Готовий до кави?;
+      }
+    }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://appss.pro/og_image.png" />
-    <script type="module" crossorigin src="/assets/index-BTKfWOIo.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cuhj7MXy.css">
-  </head>
-
-  <body>
-    <div id="root"></div>
-  </body>
+    document.getElementById("matchBtn").addEventListener("click", () => {
+      document.getElementById("status").textContent = "Запит на пошук пари надіслано!";
+    });
+  </script>
+</body>
 </html>
